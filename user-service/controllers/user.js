@@ -74,7 +74,7 @@ const login = async (req, res) => {
 
         delete user._doc.password;
 
-        res.cookie("token", token);
+        // res.cookie("token", token);
 
         res.send({ token, user });
     } catch (error) {
@@ -84,9 +84,22 @@ const login = async (req, res) => {
 
 const profile = async (req, res) => {
     try {
-        res.send(req.user);
+        const user = req.user;
+
+        res.status(200).json({
+            success: true,
+            data: {
+                id: user._id,
+                name: user.name,
+                email: user.email,
+                createdAt: user.createdAt,
+            },
+        });
     } catch (error) {
-        res.status(500).json({ message: error.message });
+        res.status(500).json({
+            success: false,
+            message: error.message,
+        });
     }
 };
 

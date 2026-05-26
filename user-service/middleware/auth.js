@@ -1,13 +1,28 @@
 import jwt from "jsonwebtoken";
 import userModel from "../model/user.js";
 
-const userAuth = async (req, resizeBy, next) => {
+const userAuth = async (req, res, next) => {
     try {
-        const token =
-            req.cookies.token || req.headers.authorization.split(" ")[1];
+        let token = null;
+
+        if (req.cookies && req.cookies.token) {
+            token = req.cookies.token;
+        }
+
+        if (!token && req.headers.authorization) {
+            const authHeader = req.headers.authorization;
+            if (authHeader.startsWith("Bearer ")) {
+                token = authHeader.split(" ")[1];
+            } else {
+                token = authHeader;
+            }
+        }
 
         if (!token) {
-            return res.status(401).json({ message: "Unauthorized" });
+            return res.status(401).json({
+                success: false,
+                message: "Unauthorized: No token provided",
+            });
         }
         const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
