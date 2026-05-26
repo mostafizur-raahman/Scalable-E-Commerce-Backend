@@ -4,8 +4,7 @@ import cookieParser from "cookie-parser";
 import connect from "./config/db.js";
 import cors from "cors";
 import morgan from "morgan";
-import fs from "fs";
-import path from "path";
+
 // database connection
 connect();
 const app = express();
